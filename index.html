@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="زاد للمبيعات" />
+  <meta name="description" content="تطبيق إدارة مبيعات ومخزون وفواتير المواد الغذائية وحسابات العملاء والموردين بدون إنترنت" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>زاد — إدارة مبيعات المواد الغذائية</title>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18l-1.5 11.5a2 2 0 01-2 1.5H6.5a2 2 0 01-2-1.5L3 7z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5a4 4 0 018 0v2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-3-3v6"/>
+          </svg>
+        </div>
+        <div class="grow">
+          <h1 id="headerStoreName" class="truncate">زاد للمواد الغذائية</h1>
+          <div class="status-line">
+            <span class="status-dot"></span>
+            <span id="offlineLabel" class="truncate">محفوظ محلياً • يعمل بدون إنترنت</span>
+          </div>
+        </div>
+      </div>
+
+      <nav id="desktopNav" class="desktop-nav" aria-label="التنقل الرئيسي"></nav>
+
+      <div class="header-right">
+        <div class="today-stat">
+          <small>مبيعات اليوم</small>
+          <strong id="headerTodaySales" class="tabular">0 ج.م</strong>
+        </div>
+        <button id="headerAlertBtn" type="button" class="icon-btn" title="تنبيهات المخزون والصلاحية">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 11-6 0h6z"/>
+          </svg>
+          <span id="headerAlertCount" class="alert-badge hidden tabular">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="installBanner" class="install-banner hidden" style="margin-bottom:12px;">
+      <div>
+        <strong style="font-size:13px;">تثبيت تطبيق زاد على الموبايل</strong>
+        <div class="kpi-sub">افتح التطبيق مباشرة من الشاشة الرئيسية بدون متصفح</div>
+      </div>
+      <button id="installPwaBtn" type="button" class="btn btn-primary btn-sm">تثبيت الآن</button>
+    </div>
+
+    <section id="tab-pos" class="tab-view"></section>
+    <section id="tab-inventory" class="tab-view hidden"></section>
+    <section id="tab-accounts" class="tab-view hidden"></section>
+    <section id="tab-reports" class="tab-view hidden"></section>
+    <section id="tab-settings" class="tab-view hidden"></section>
+  </main>
+
+  <div id="floatingCartBar" class="float-cart hidden">
+    <button id="openCartDrawerBtn" type="button" class="float-cart-btn">
+      <span class="row">
+        <span id="floatCartCount" class="float-count tabular">0</span>
+        <span>عرض الفاتورة وإتمام البيع</span>
+      </span>
+      <span id="floatCartTotal" class="tabular">0 ج.م</span>
+    </button>
+  </div>
+
+  <nav id="mobileNav" class="mobile-nav" aria-label="التنقل السفلي"></nav>
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
