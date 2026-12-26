@@ -613,3 +613,161 @@ label.lbl {
   justify-content: space-between;
   gap: 10px;
 }
+
+/* Quick summary boxes: Sales Invoices / Purchase Invoices / Debt */
+.quick-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.quick-boxes .qbox-debt { grid-column: 1 / -1; }
+@media (min-width: 720px) {
+  .quick-boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quick-boxes .qbox-debt { grid-column: auto; }
+}
+.qbox {
+  text-align: right;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  box-shadow: var(--shadow);
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+.qbox:active { transform: scale(0.98); }
+.qbox:hover { border-color: var(--primary); }
+.qbox.active-sale { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.qbox.active-purchase { border-color: var(--warning); box-shadow: 0 0 0 1px var(--warning); }
+.qbox-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.qbox-val { font-size: 17px; font-weight: 800; line-height: 1.25; }
+.qbox-sub { font-size: 11px; color: var(--muted); }
+.qbox-debt-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+.qbox-debt-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 5px 8px;
+}
+.qbox-debt-cell small { display: block; font-size: 10px; color: var(--muted); }
+.qbox-debt-cell strong { font-size: 13px; }
+
+/* Invoice Mode Toggle (Sale vs Purchase) */
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 4px;
+}
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 9px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.mode-btn.sale-active { background: var(--primary); color: var(--primary-fg); }
+.mode-btn.purchase-active { background: var(--warning); color: #fff; }
+.btn-purchase { background: var(--warning); color: #fff; }
+.btn-purchase:hover { filter: brightness(0.95); }
+
+/* Rich cart item with inline editable Buy/Sell prices */
+.cart-item-rich {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cart-prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.cart-price-field label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.cart-price-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.cart-price-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.custom-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary);
+}
+
+/* Customer / Supplier Debt Box inside Invoice */
+.debt-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.debt-box.has-debt {
+  border-color: color-mix(in srgb, var(--error) 40%, var(--border));
+  background: color-mix(in srgb, var(--error-bg) 55%, var(--surface-alt));
+}
+.empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
