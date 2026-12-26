@@ -735,7 +735,7 @@
     return `
       <div class="stack">
         <div class="row-between">
-          <strong>${isSale ? 'فاتورة بيع جديدة' : 'فاتورة شراء جديدة'} (${sum.itemCount})</strong>
+          <strong>${isSale ? 'فاتورة بيع جديدة' : 'فاتورة شراء جديدة'} (<span data-sum-count="1" class="tabular">${sum.itemCount}</span>)</strong>
           <button type="button" data-clear="1" class="btn btn-danger btn-sm">تفريغ</button>
         </div>
 
@@ -781,7 +781,7 @@
                 </div>
                 <div class="row" style="gap:4px;">
                   <button type="button" data-m="${esc(r.product.id)}" class="qty-btn">-</button>
-                  <strong class="tabular" style="min-width:22px;text-align:center;font-size:13px;">${r.qty}</strong>
+                  <input type="number" min="0.01" step="any" inputmode="decimal" class="qty-input tabular" data-qty-id="${esc(r.product.id)}" value="${r.qty}" aria-label="الكمية" />
                   <button type="button" data-p="${esc(r.product.id)}" class="qty-btn plus" style="${!isSale ? 'background:var(--warning);border-color:var(--warning);color:#fff;' : ''}">+</button>
                 </div>
               </div>
@@ -855,6 +855,7 @@
       }
     });
     const st = root.querySelector('[data-sum-total]'); if (st) st.textContent = money(sum.total);
+    const sc = root.querySelector('[data-sum-count]'); if (sc) sc.textContent = sum.itemCount;
     const sp = root.querySelector('[data-sum-profit]'); if (sp) sp.textContent = money(sum.profit);
     const rv = root.querySelector('[data-rem-val]'); if (rv) rv.textContent = money(rem);
     const dr = root.querySelector('[data-debt-rem]'); if (dr) dr.textContent = money(rem);
@@ -869,6 +870,47 @@
     if (clr) clr.addEventListener('click', () => { clearCart(); if (isModal) closeModal(); });
     root.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { updateCartQty(b.getAttribute('data-m'), -1); if (isModal) refreshCartModal(); }));
     root.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { updateCartQty(b.getAttribute('data-p'), 1); if (isModal) refreshCartModal(); }));
+
+    root.querySelectorAll('[data-qty-id]').forEach(inp => {
+      inp.addEventListener('focus', (e) => { e.target.select(); });
+      inp.addEventListener('input', (e) => {
+        const pid = e.target.getAttribute('data-qty-id');
+        const row = ui.cart.find(x => x.productId === pid);
+        if (!row) return;
+        const raw = e.target.value.trim();
+        if (raw === '') return; // Allow clearing while typing a new number
+        let val = round2(raw);
+        if (!Number.isFinite(val) || val <= 0) return;
+        const p = db.products.find(x => x.id === pid);
+        if (isSale && p && val > num(p.stock)) {
+          val = num(p.stock);
+          e.target.value = val;
+          showToast(`المتاح بالمخزون فقط ${p.stock} ${p.unit}`, 'warning');
+        }
+        row.qty = val;
+        updateCartTotalsInDom(root);
+        renderPOSGrid();
+      });
+      inp.addEventListener('change', (e) => {
+        const pid = e.target.getAttribute('data-qty-id');
+        const row = ui.cart.find(x => x.productId === pid);
+        if (!row) return;
+        const val = round2(e.target.value);
+        if (!Number.isFinite(val) || val <= 0) {
+          e.target.value = row.qty;
+        } else {
+          const p = db.products.find(x => x.id === pid);
+          if (isSale && p && val > num(p.stock)) {
+            row.qty = num(p.stock);
+            e.target.value = row.qty;
+          } else {
+            row.qty = val;
+          }
+          updateCartTotalsInDom(root);
+          renderPOSGrid();
+        }
+      });
+    });
 
     root.querySelectorAll('[data-cost-id]').forEach(inp => {
       inp.addEventListener('input', (e) => {
